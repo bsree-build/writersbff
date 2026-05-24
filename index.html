@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writer's BFF — Show Up For Your Writing, Every Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --paper: #F3EDE3;
+    --ink: #1C1409;
+    --ink-light: #4A3F2F;
+    --ink-muted: #8C7D68;
+    --amber: #C97D1E;
+    --amber-light: #F5E6C8;
+    --amber-pale: #FBF5E8;
+    --border: #DDD3C0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .logo span { color: var(--amber); }
+  nav a.nav-cta {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+  nav a.nav-cta:hover { background: var(--ink); color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 6rem 2rem 5rem;
+    text-align: center;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--amber);
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--ink-light);
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .hero-cta:hover { background: var(--amber); transform: translateY(-2px); }
+  .hero-note {
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center;
+    padding: 1rem 0;
+    color: var(--border);
+    font-size: 1.5rem;
+  }
+
+  /* PROBLEM */
+  .section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h2 em { font-style: italic; color: var(--amber); }
+
+  .cycle-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 2rem;
+    margin: 2rem 0;
+  }
+  .cycle-box p {
+    color: var(--ink-light);
+    font-size: 1.05rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .cycle-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .cycle-step {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.875rem;
+    color: var(--ink-light);
+  }
+  .cycle-arrow { color: var(--border); font-size: 1rem; }
+
+  .body-text {
+    color: var(--ink-light);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  /* SOLUTION */
+  .solution-section {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 2rem;
+  }
+  .solution-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* EMAIL PREVIEW */
+  .email-preview {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 2.5rem 0;
+    box-shadow: 0 4px 40px rgba(28,20,9,0.08);
+  }
+  .email-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .email-header-from {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-bottom: 0.15rem;
+  }
+  .email-header-subject {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  .email-header-badge {
+    background: var(--amber);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .email-body { padding: 1.75rem; }
+  .email-row {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #F0EBE2;
+  }
+  .email-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .email-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.35rem;
+  }
+  .email-content {
+    font-size: 0.95rem;
+    color: #3A3020;
+    line-height: 1.65;
+  }
+  .email-content strong { color: var(--ink); font-weight: 500; }
+
+  /* PIFO */
+  .pifo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .pifo-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .pifo-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .pifo-word {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .pifo-desc {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--amber-light);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .step-body h3 {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .step-body p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* TESTIMONIAL / QUOTE */
+  .quote-section {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  blockquote::before { content: '\201C'; color: var(--amber); }
+  blockquote::after { content: '\201D'; color: var(--amber); }
+  .quote-attr {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  /* SIGNUP */
+  .signup-section {
+    background: var(--ink);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .signup-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .signup-section h2 {
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .signup-section h2 em { color: var(--amber); }
+  .signup-section p {
+    color: rgba(250,247,242,0.65);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .signup-form {
+    display: flex;
+    gap: 0.75rem;
+    max-width: 440px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .signup-form input[type="text"],
+  .signup-form input[type="email"] {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.85rem 1.25rem;
+    border-radius: 100px;
+    border: 1.5px solid rgba(250,247,242,0.2);
+    background: rgba(250,247,242,0.08);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .signup-form input::placeholder { color: rgba(250,247,242,0.35); }
+  .signup-form input:focus { border-color: var(--amber); }
+  .signup-form button {
+    background: var(--amber);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.75rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .signup-form button:hover { background: #E08D22; transform: translateY(-1px); }
+  .signup-fine {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: rgba(250,247,242,0.35);
+  }
+  .signup-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: rgba(250,247,242,0.5);
+    margin-bottom: 1.75rem;
+  }
+  .signup-dot {
+    width: 6px; height: 6px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * {
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero > *:nth-child(5) { animation-delay: 0.45s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .section { padding: 3rem 1.25rem; }
+    .solution-section { padding: 3rem 1.25rem; }
+    .signup-form { flex-direction: column; }
+    .signup-form input, .signup-form button { width: 100%; }
+    .email-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">writer's <span>bff</span></div>
+  <a href="#signup" class="nav-cta">Join early access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Your daily writing companion</p>
+  <h1>You know what you want<br>to write. You just<br><em>can't seem to start.</em></h1>
+  <p class="hero-sub">Writer's BFF shows up in your inbox every morning — with a prompt, a gentle nudge, and a framework that helps you reflect on what you actually wrote.</p>
+  <a href="#signup" class="hero-cta">Get early access →</a>
+  <p class="hero-note">Free while in beta &nbsp;·&nbsp; No spam, ever &nbsp;·&nbsp; Unsubscribe anytime</p>
+</section>
+
+<div class="divider">· · ·</div>
+
+<!-- PROBLEM -->
+<section class="section">
+  <p class="section-label">The real problem</p>
+  <h2>Sound familiar? You plan<br>to write. Then life<br><em>gets in the way.</em></h2>
+
+  <div class="cycle-box">
+    <p>"I'll start on Monday. Actually, this weekend. Okay — next month when things calm down."</p>
+    <div class="cycle-steps">
+      <span class="cycle-step">Inspired</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-step">Planning</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-step">Starting</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-step">Stopping</span>
+      <span class="cycle-arrow">→</span>
+      <span class="cycle-step">Wondering why</span>
+    </div>
+  </div>
+
+  <p class="body-text">The gap between where you are and where you want to be as a writer isn't about talent, time, or ideas. It's about <strong>someone showing up for you</strong> — consistently, without judgment, on the days you feel stuck just as much as the days you feel inspired.</p>
+
+  <p class="body-text">Think of it this way: three years ago, a fitness coach started showing up at 7am. She brought the workout. She guided the session. She held the accountability. Three years later — still going. Your writing deserves that same quiet, steady presence.</p>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section">
+  <div class="solution-inner">
+    <p class="section-label">How it works</p>
+    <h2>Every morning, a letter<br>lands in your inbox.<br><em>From your BFF.</em></h2>
+    <p class="body-text">No vague advice. No overwhelming frameworks. Just one clear prompt, crafted specifically around your writing goal — so all you have to do is open it and write.</p>
+
+    <!-- EMAIL PREVIEW -->
+    <div class="email-preview">
+      <div class="email-header">
+        <div>
+          <div class="email-header-from">From: your Writer's BFF</div>
+          <div class="email-header-subject">Day 4 — Stop Fighting Yourself. Build Focus Instead.</div>
+        </div>
+        <div class="email-header-badge">Today's prompt</div>
+      </div>
+      <div class="email-body">
+        <div class="email-row">
+          <div class="email-tag">The Idea</div>
+          <div class="email-content">The biggest mistake writers make is trying to power through with willpower — sitting down for two hours and expecting the words to flow. <strong>Instead of forcing focus, build it gradually.</strong> Small, consistent sessions beat heroic, exhausting ones every time.</div>
+        </div>
+        <div class="email-row">
+          <div class="email-tag">Why It Matters</div>
+          <div class="email-content">Willpower is a finite resource. When you set unrealistic expectations ("I'm basically Hemingway — I'll just write for two hours"), you guarantee frustration, avoidance, and a shorter attention span. The writers who last are the ones who make it easy to show up, not hard.</div>
+        </div>
+        <div class="email-row">
+          <div class="email-tag">Your Task</div>
+          <div class="email-content"><strong>Three things to do today:</strong>
+            <br><br>
+            <strong>1. Start smaller than you think.</strong> Set a timer for 15 minutes only. That's it. No more. Starting small is not cheating — it's strategy.
+            <br><br>
+            <strong>2. Remove friction before you sit down.</strong> Silence notifications. Close extra tabs. Put your phone in another room (let it think about what it's done). Consider a website blocker like Freedom or Cold Turkey. A clean workspace helps too.
+            <br><br>
+            <strong>3. Train yourself with one "slow" activity today.</strong> Read a physical book. Take a walk without a podcast. Watch something longer than three minutes without touching your phone. Have a conversation without checking your messages mid-sentence. You're retraining your brain to slow down — and that's what writing needs.
+          </div>
+        </div>
+        <div class="email-row">
+          <div class="email-tag">How To Do It</div>
+          <div class="email-content">Before you open your document today: phone in another room, one tab open, timer set for 15 minutes. Write anything. Don't aim for good — aim for <em>done</em>. When the timer rings, stop. That small win matters more than you think.</div>
+        </div>
+        <div class="email-row">
+          <div class="email-tag">Your Reflection (you fill this in)</div>
+          <div class="email-content" style="color: var(--ink-muted); font-style: italic;">What did I actually write today? What clicked? What felt hard? What will I do differently tomorrow?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIFO -->
+    <p class="section-label" style="margin-top: 2.5rem;">Your daily reflection</p>
+    <p class="body-text">At the end of each session, you rate yourself using the PIFO framework — four honest questions that turn a writing session into a learning loop.</p>
+
+    <div class="pifo-grid">
+      <div class="pifo-card">
+        <div class="pifo-letter">P</div>
+        <div class="pifo-word">Progress</div>
+        <div class="pifo-desc">What did I actually cover today?</div>
+      </div>
+      <div class="pifo-card">
+        <div class="pifo-letter">I</div>
+        <div class="pifo-word">Insight</div>
+        <div class="pifo-desc">What clicked that didn't make sense before?</div>
+      </div>
+      <div class="pifo-card">
+        <div class="pifo-letter">F</div>
+        <div class="pifo-word">Friction</div>
+        <div class="pifo-desc">What did I avoid, rush through, or still feel unclear about?</div>
+      </div>
+      <div class="pifo-card">
+        <div class="pifo-letter">O</div>
+        <div class="pifo-word">One Shift</div>
+        <div class="pifo-desc">One thing I will do differently tomorrow.</div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <p class="section-label" style="margin-top: 2.5rem;">The simple process</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Tell us your writing goal</h3>
+          <p>A newsletter? Your first book? Daily journaling? A blog you've been meaning to start? You name it — your BFF calibrates to it.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Wake up to your daily prompt</h3>
+          <p>Every morning, a thoughtfully crafted email arrives. The idea, why it matters, your task, and how to do it — in plain language you can act on right away.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Write. Then reflect.</h3>
+          <p>Do the session. Fill in your PIFO. That's it. Over days, it becomes a habit. Over weeks, it becomes a practice. Over months, it becomes who you are.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <blockquote>Three years ago, a coach started showing up at 7am. She brought the workout. She guided the session. Three years later — I'm still going. Your writing deserves that same quiet, steady presence.</blockquote>
+  <p class="quote-attr">— The idea behind Writer's BFF</p>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup-section" id="signup">
+  <div class="signup-inner">
+    <p class="signup-count"><span class="signup-dot"></span> Now accepting early access requests</p>
+    <h2>Ready to meet your<br><em>writing BFF?</em></h2>
+    <p>Join the first group of writers who will get early access — free, no strings attached. Just show up. Your BFF will handle the rest.</p>
+
+    <form class="signup-form" onsubmit="handleSignup(event)">
+      <input type="text" placeholder="Your first name" id="fname" required />
+      <input type="email" placeholder="Your email address" id="femail" required />
+      <button type="submit">Count me in</button>
+    </form>
+    <p class="signup-fine">Free while in beta · No spam · Unsubscribe anytime</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>writer's <strong>bff</strong> &nbsp;·&nbsp; Made with care for writers who are ready to show up for themselves.</p>
+</footer>
+
+<script>
+function handleSignup(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  if (!name || !email) return;
+  const form = document.querySelector('.signup-form');
+  form.innerHTML = `<p style="color: #FAF7F2; font-size: 1.05rem; line-height: 1.7; text-align: center; padding: 1rem 0;">
+    ✨ You're in, ${name}! We'll be in touch at <strong>${email}</strong>.<br>
+    <span style="font-size: 0.875rem; opacity: 0.6;">Check your inbox — your BFF is already warming up.</span>
+  </p>`;
+}
+</script>
+
+</body>
+</html>
