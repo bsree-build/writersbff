@@ -654,6 +654,33 @@ function handleSignup(e) {
   </p>`;
 }
 </script>
+<script>
+  const form = document.querySelector('form');
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const nameInput = form.querySelector('input[type="text"], input[name="name"]');
+      const emailInput = form.querySelector('input[type="email"], input[name="email"]');
+      const name = nameInput ? nameInput.value : '';
+      const email = emailInput ? emailInput.value : '';
 
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email }),
+        });
+
+        if (res.ok) {
+          form.innerHTML = '<p style="font-size:1.2rem; text-align:center; padding:2rem;">✅ You\'re in! Check your inbox — a welcome email is on its way.</p>';
+        } else {
+          alert('Something went wrong. Please try again.');
+        }
+      } catch (err) {
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  }
+</script>
 </body>
 </html>
